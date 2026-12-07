@@ -14,7 +14,6 @@ import com.openstego.desktop.plugin.adaptive.Stc;
 import com.openstego.desktop.plugin.lsb.LSBDataHeader;
 import com.openstego.desktop.plugin.template.image.DHImagePluginTemplate;
 import com.openstego.desktop.util.LabelUtil;
-import com.openstego.desktop.util.StringUtil;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.util.ArrayList;
@@ -204,7 +203,7 @@ public class JpegUniwardPlugin extends DHImagePluginTemplate<JpegUniwardConfig> 
             double[][] rounding = plain ? null : jpg.roundingStrip(c, r0, r1);
             double[][] cost = uniwardCostsBand(jpg, c, r0, r1, rounding);
             Elements el = enumerateBand(jpg, c, r0, r1, cost, rounding);
-            int[] perm = bandPermutation(el.count, this.config.getPassword(), b);
+            int[] perm = bandPermutation(el.count, this.config.positionSeed(), b);
 
             int bodyStart;
             if (b == 0) {
@@ -239,7 +238,7 @@ public class JpegUniwardPlugin extends DHImagePluginTemplate<JpegUniwardConfig> 
         JpegImage jpg = decode(stegoData);
         int[][] bands = bandList(jpg);
         Elements el0 = enumerateBand(jpg, bands[0][0], bands[0][1], bands[0][2], null, null);
-        int[] perm0 = bandPermutation(el0.count, this.config.getPassword(), 0);
+        int[] perm0 = bandPermutation(el0.count, this.config.positionSeed(), 0);
         return readHeader(el0, perm0).getFileName();
     }
 
@@ -250,7 +249,7 @@ public class JpegUniwardPlugin extends DHImagePluginTemplate<JpegUniwardConfig> 
 
         // Band 0 carries the bootstrap + variable header in its permuted prefix.
         Elements el0 = enumerateBand(jpg, bands[0][0], bands[0][1], bands[0][2], null, null);
-        int[] perm0 = bandPermutation(el0.count, this.config.getPassword(), 0);
+        int[] perm0 = bandPermutation(el0.count, this.config.positionSeed(), 0);
 
         int[] bootBits = stcExtractRegion(el0, perm0, 0, BOOT_BYTES * 8, BOOT_WIDTH);
         byte[] boot = new byte[BOOT_BYTES];
@@ -299,7 +298,7 @@ public class JpegUniwardPlugin extends DHImagePluginTemplate<JpegUniwardConfig> 
                 continue;
             }
             Elements el = (b == 0) ? el0 : enumerateBand(jpg, bands[b][0], bands[b][1], bands[b][2], null, null);
-            int[] perm = (b == 0) ? perm0 : bandPermutation(el.count, this.config.getPassword(), b);
+            int[] perm = (b == 0) ? perm0 : bandPermutation(el.count, this.config.positionSeed(), b);
             int w = caps[b] / segBits;
             int bodyStart = (b == 0) ? reserve : 0;
             if (w < 1 || (long) bodyStart + (long) segBits * w > el.count) {
@@ -604,12 +603,12 @@ public class JpegUniwardPlugin extends DHImagePluginTemplate<JpegUniwardConfig> 
      * The seed is mixed with the band index so each band draws an independent ordering, yet both
      * embed and extract reproduce it from the password and band index alone.
      */
-    private static int[] bandPermutation(int count, char[] password, int bandIndex) throws OpenStegoException {
+    private static int[] bandPermutation(int count, long seed, int bandIndex) throws OpenStegoException {
         int[] perm = new int[count];
         for (int i = 0; i < count; i++) {
             perm[i] = i;
         }
-        Random rand = new Random(StringUtil.passwordHash(password) ^ (bandIndex * BAND_SEED_MIX));
+        Random rand = new Random(seed ^ (bandIndex * BAND_SEED_MIX));
         for (int i = count - 1; i > 0; i--) {
             int j = rand.nextInt(i + 1);
             int t = perm[i];

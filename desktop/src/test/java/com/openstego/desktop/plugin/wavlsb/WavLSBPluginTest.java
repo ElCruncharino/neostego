@@ -126,15 +126,18 @@ public class WavLSBPluginTest {
         byte[] cover = makeWav(1_000); // ~125 bytes capacity
         byte[] huge = new byte[10_000];
 
-        assertThrows(OpenStegoException.class, () -> newStego(false, false, null)
-                .embedData(huge, "big.bin", cover, "cover.wav", "stego.wav"));
+        assertThrows(
+                OpenStegoException.class,
+                () -> newStego(false, false, null).embedData(huge, "big.bin", cover, "cover.wav", "stego.wav"));
     }
 
     @Test
     public void nonWavCoverFailsCleanly() throws Exception {
         byte[] notWav = new byte[100];
-        assertThrows(OpenStegoException.class, () -> newStego(false, false, null)
-                .embedData(new byte[] {1, 2, 3}, "m", notWav, "cover.wav", "stego.wav"));
+        assertThrows(
+                OpenStegoException.class,
+                () -> newStego(false, false, null)
+                        .embedData(new byte[] {1, 2, 3}, "m", notWav, "cover.wav", "stego.wav"));
     }
 
     @Test

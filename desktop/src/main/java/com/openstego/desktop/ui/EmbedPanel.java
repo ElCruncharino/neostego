@@ -322,6 +322,7 @@ public class EmbedPanel extends JPanel {
         if (this.encryptionAlgoComboBox == null) {
             this.encryptionAlgoComboBox =
                     new JComboBox<>(new String[] {OpenStegoCrypto.ALGO_AES128, OpenStegoCrypto.ALGO_AES256});
+            this.encryptionAlgoComboBox.setSelectedItem(OpenStegoCrypto.ALGO_AES256);
         }
         return this.encryptionAlgoComboBox;
     }

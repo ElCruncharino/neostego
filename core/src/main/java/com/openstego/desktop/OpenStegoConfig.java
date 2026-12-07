@@ -8,6 +8,8 @@
 package com.openstego.desktop;
 
 import com.openstego.desktop.util.CompressionCodec;
+import com.openstego.desktop.util.PositionSeed;
+import com.openstego.desktop.util.StringUtil;
 import java.util.Map;
 
 /**
@@ -78,9 +80,23 @@ public class OpenStegoConfig {
     private char[] password = null;
 
     /**
+     * How the position seed is derived from the password. Set by the writer from whether the output is
+     * encrypted, and by the reader when a legacy read misses.
+     */
+    private PositionSeed.Scheme positionScheme = PositionSeed.Scheme.LEGACY_MD5;
+
+    /**
+     * Argon2id key for the password, shared across plugins in one operation when set by the caller.
+     * When null, {@link #positionKey()} creates one that this config owns and wipes in clearPassword().
+     */
+    private PositionSeed.Shared argon2Shared = null;
+
+    private boolean argon2Owned = false;
+
+    /**
      * Algorithm to be used for encryption in case "useEncryption" is set to true
      */
-    private String encryptionAlgorithm = OpenStegoCrypto.ALGO_AES128;
+    private String encryptionAlgorithm = OpenStegoCrypto.ALGO_AES256;
 
     /**
      * Flag to indicate whether the modern (v3) key-derivation should be used for new encrypted data
@@ -231,6 +247,7 @@ public class OpenStegoConfig {
      */
     public void setPassword(char[] password) {
         this.password = password;
+        resetArgon2();
     }
 
     /**
@@ -241,6 +258,15 @@ public class OpenStegoConfig {
      */
     public void setPassword(String password) {
         this.password = (password == null) ? null : password.toCharArray();
+        resetArgon2();
+    }
+
+    private void resetArgon2() {
+        if (this.argon2Owned && this.argon2Shared != null) {
+            this.argon2Shared.clear();
+        }
+        this.argon2Shared = null;
+        this.argon2Owned = false;
     }
 
     /**
@@ -266,6 +292,73 @@ public class OpenStegoConfig {
             java.util.Arrays.fill(this.password, '\0');
             this.password = null;
         }
+        resetArgon2();
+    }
+
+    /**
+     * @return How the position seed is derived
+     */
+    public PositionSeed.Scheme getPositionScheme() {
+        return this.positionScheme;
+    }
+
+    /**
+     * @param positionScheme Position seed scheme to use for the next embed or extract
+     */
+    public void setPositionScheme(PositionSeed.Scheme positionScheme) {
+        this.positionScheme = positionScheme;
+    }
+
+    /**
+     * Supplies an Argon2id key that other plugins in the same operation already computed. The caller
+     * keeps ownership and clears it. Without this, the config computes its own on first use.
+     *
+     * @param shared Shared derivation, or null to fall back to a config-owned one
+     */
+    public void setArgon2Shared(PositionSeed.Shared shared) {
+        this.argon2Shared = shared;
+        this.argon2Owned = false;
+    }
+
+    /**
+     * The seed for {@code java.util.Random} that decides the bit positions. With {@link
+     * PositionSeed.Scheme#LEGACY_MD5} this is the original MD5 seed, unchanged. With {@link
+     * PositionSeed.Scheme#ARGON2ID} it comes from the Argon2id key. With no password it falls back to the
+     * constant legacy seed, which is what unencrypted output uses.
+     *
+     * @return The position seed
+     * @throws OpenStegoException If the legacy hash cannot be computed
+     */
+    public long positionSeed() throws OpenStegoException {
+        if (this.positionScheme == PositionSeed.Scheme.LEGACY_MD5) {
+            return StringUtil.passwordHash(this.password);
+        }
+        return PositionSeed.seedOf(positionKey());
+    }
+
+    /**
+     * The Argon2id key for the password, computed at most once per operation. Only meaningful with
+     * {@link PositionSeed.Scheme#ARGON2ID}; used for the position seed and by F5's key.
+     *
+     * @return 32 key bytes
+     */
+    public byte[] positionKey() {
+        if (!hasPassword()) {
+            // Never fall back to a constant seed: that would write data anyone can read, under the new version byte.
+            throw new IllegalStateException("The Argon2id position seed needs a password");
+        }
+        if (this.argon2Shared == null) {
+            this.argon2Shared = new PositionSeed.Shared(this.password);
+            this.argon2Owned = true;
+        }
+        return this.argon2Shared.key();
+    }
+
+    /**
+     * @return true if any password characters are set (unlike {@link #isPasswordSet()}, whitespace counts)
+     */
+    public boolean hasPassword() {
+        return this.password != null && this.password.length > 0;
     }
 
     /**

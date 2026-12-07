@@ -60,7 +60,7 @@ object StegoEngine {
         /** Whether to compress the payload before embedding (desktop parity: user-toggleable). */
         val useCompression: Boolean = true,
         /** Use AES-256 instead of the default AES-128 when a password is supplied. */
-        val encryptionAes256: Boolean = false,
+        val encryptionAes256: Boolean = true,
     )
 
     /** Default output file name (and thus extension) the plugin should produce for [algorithm]. */
@@ -124,8 +124,10 @@ object StegoEngine {
     /** Sets compression and (when a password is present) the AES key size on [config] from [options]. */
     private fun applyCryptoOptions(config: OpenStegoConfig, options: Options, hasPassword: Boolean) {
         config.isUseCompression = options.useCompression
-        if (hasPassword && options.encryptionAes256) {
-            config.encryptionAlgorithm = OpenStegoCrypto.ALGO_AES256
+        if (hasPassword) {
+            // Set explicitly: the core default is AES256, so the AES128 choice must be written out.
+            config.encryptionAlgorithm =
+                if (options.encryptionAes256) OpenStegoCrypto.ALGO_AES256 else OpenStegoCrypto.ALGO_AES128
         }
     }
 

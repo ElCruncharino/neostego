@@ -14,7 +14,6 @@ import com.openstego.desktop.plugin.lsb.LSBConfig;
 import com.openstego.desktop.plugin.lsb.LSBDataHeader;
 import com.openstego.desktop.plugin.lsb.LSBErrors;
 import com.openstego.desktop.plugin.lsb.LSBPlugin;
-import com.openstego.desktop.util.StringUtil;
 import java.io.OutputStream;
 import java.util.HashSet;
 import java.util.Random;
@@ -95,7 +94,7 @@ public class RandomLSBOutputStream extends OutputStream {
         this.fileName = fileName;
 
         // Initialize random number generator with seed generated using password
-        this.rand = new Random(StringUtil.passwordHash(config.getPassword()));
+        this.rand = new Random(config.positionSeed());
         writeHeader();
     }
 

@@ -11,7 +11,6 @@ import com.openstego.desktop.image.PixelImage;
 import com.openstego.desktop.plugin.lsb.LSBDataHeader;
 import com.openstego.desktop.plugin.template.image.DHImagePluginTemplate;
 import com.openstego.desktop.util.LabelUtil;
-import com.openstego.desktop.util.StringUtil;
 import java.io.InputStream;
 import java.security.SecureRandom;
 import java.util.Arrays;
@@ -155,7 +154,7 @@ public class AdaptiveImagePlugin extends DHImagePluginTemplate<AdaptiveConfig> {
 
         // Band 0 permutation also carries the header in its first headerElems entries.
         int numBands = caps.length;
-        int[] perm0 = bandPermutation(bandCount(width, height, 0, rpb), this.config.getPassword(), 0);
+        int[] perm0 = bandPermutation(bandCount(width, height, 0, rpb), this.config.positionSeed(), 0);
 
         int bitPos = 0;
         for (byte b : fullHeader) {
@@ -180,7 +179,7 @@ public class AdaptiveImagePlugin extends DHImagePluginTemplate<AdaptiveConfig> {
                 int start = y0 * width * 3;
                 int count = (y1 - y0) * width * 3;
                 int bodyStart = (b == 0) ? headerElems : 0;
-                int[] perm = (b == 0) ? perm0 : bandPermutation(count, this.config.getPassword(), b);
+                int[] perm = (b == 0) ? perm0 : bandPermutation(count, this.config.positionSeed(), b);
                 double[] cost = hillCostsBand(image, width, height, y0, y1);
                 int[] seg = Arrays.copyOfRange(message, off, off + bits);
 
@@ -202,7 +201,7 @@ public class AdaptiveImagePlugin extends DHImagePluginTemplate<AdaptiveConfig> {
         PixelImage image = ImageCodecRegistry.get().decode(stegoData, stegoFileName);
         int width = image.getWidth();
         int height = image.getHeight();
-        int[] perm0 = bandPermutation(bandCount(width, height, 0, rowsPerBand(width)), this.config.getPassword(), 0);
+        int[] perm0 = bandPermutation(bandCount(width, height, 0, rowsPerBand(width)), this.config.positionSeed(), 0);
         PermutedLsbInputStream in = new PermutedLsbInputStream(image, width, perm0);
         LSBDataHeader header = new LSBDataHeader(in, this.config);
         return header.getFileName();
@@ -215,7 +214,7 @@ public class AdaptiveImagePlugin extends DHImagePluginTemplate<AdaptiveConfig> {
         int height = image.getHeight();
         int rpb = rowsPerBand(width);
 
-        int[] perm0 = bandPermutation(bandCount(width, height, 0, rpb), this.config.getPassword(), 0);
+        int[] perm0 = bandPermutation(bandCount(width, height, 0, rpb), this.config.positionSeed(), 0);
         PermutedLsbInputStream in = new PermutedLsbInputStream(image, width, perm0);
         LSBDataHeader header = new LSBDataHeader(in, this.config);
         byte[] modeBytes = new byte[MODE_FIELD_BYTES];
@@ -250,7 +249,7 @@ public class AdaptiveImagePlugin extends DHImagePluginTemplate<AdaptiveConfig> {
             int start = y0 * width * 3;
             int count = (y1 - y0) * width * 3;
             int bodyStart = (b == 0) ? headerElems : 0;
-            int[] perm = (b == 0) ? perm0 : bandPermutation(count, this.config.getPassword(), b);
+            int[] perm = (b == 0) ? perm0 : bandPermutation(count, this.config.positionSeed(), b);
             int bodyCap = caps[b];
 
             if (mode == MODE_CMD) {
@@ -527,13 +526,12 @@ public class AdaptiveImagePlugin extends DHImagePluginTemplate<AdaptiveConfig> {
      * The band index is mixed into the seed so bands do not share an ordering. Entries are band-local
      * sample offsets; the caller adds the band's start element to reach a global index.
      */
-    private static int[] bandPermutation(int count, char[] password, int bandIndex) throws OpenStegoException {
+    private static int[] bandPermutation(int count, long seed, int bandIndex) throws OpenStegoException {
         int[] perm = new int[count];
         for (int i = 0; i < count; i++) {
             perm[i] = i;
         }
-        long seed = StringUtil.passwordHash(password) ^ (bandIndex * BAND_SEED_MIX);
-        Random rand = new Random(seed);
+        Random rand = new Random(seed ^ (bandIndex * BAND_SEED_MIX));
         for (int i = count - 1; i > 0; i--) {
             int j = rand.nextInt(i + 1);
             int t = perm[i];

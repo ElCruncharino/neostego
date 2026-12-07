@@ -13,7 +13,6 @@ import com.openstego.desktop.image.PixelImage;
 import com.openstego.desktop.plugin.lsb.LSBDataHeader;
 import com.openstego.desktop.plugin.lsb.LSBErrors;
 import com.openstego.desktop.plugin.lsb.LSBPlugin;
-import com.openstego.desktop.util.StringUtil;
 import java.io.InputStream;
 import java.util.HashSet;
 import java.util.Random;
@@ -83,7 +82,7 @@ public class RandomLSBInputStream extends InputStream {
         this.imgHeight = image.getHeight();
 
         // Initialize random number generator with seed generated using password
-        this.rand = new Random(StringUtil.passwordHash(config.getPassword()));
+        this.rand = new Random(config.positionSeed());
         readHeader();
     }
 

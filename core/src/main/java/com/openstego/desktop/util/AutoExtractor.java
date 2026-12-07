@@ -58,6 +58,25 @@ public final class AutoExtractor {
             List<OpenStegoPlugin<?>> candidates,
             DoubleConsumer listener)
             throws OpenStegoException {
+        // One Argon2id derivation for every candidate plugin, computed only if a plugin needs it
+        PositionSeed.Shared shared = (password == null) ? null : new PositionSeed.Shared(password);
+        try {
+            return attempt(stegoData, stegoName, password, candidates, listener, shared);
+        } finally {
+            if (shared != null) {
+                shared.clear();
+            }
+        }
+    }
+
+    private static List<?> attempt(
+            byte[] stegoData,
+            String stegoName,
+            char[] password,
+            List<OpenStegoPlugin<?>> candidates,
+            DoubleConsumer listener,
+            PositionSeed.Shared shared)
+            throws OpenStegoException {
         OpenStegoException last = null;
         for (OpenStegoPlugin<?> plugin : candidates) {
             if (!plugin.canExtractFrom(stegoData)) {
@@ -66,6 +85,7 @@ public final class AutoExtractor {
             plugin.resetConfig();
             OpenStegoConfig config = plugin.getConfig();
             config.setPassword(password == null ? null : password.clone());
+            config.setArgon2Shared(shared);
             try {
                 OpenStego stego = new OpenStego(plugin, config);
                 if (listener != null) {

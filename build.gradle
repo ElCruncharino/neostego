@@ -27,7 +27,8 @@ allprojects {
     spotless {
         java {
             target 'src/**/*.java'
-            palantirJavaFormat()
+            // Pinned: the unpinned default predates JDK 25 and fails with NoSuchMethodError on javac internals.
+            palantirJavaFormat('2.103.0')
             removeUnusedImports()
             trimTrailingWhitespace()
             endWithNewline()

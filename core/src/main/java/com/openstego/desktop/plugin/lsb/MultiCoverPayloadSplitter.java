@@ -10,10 +10,12 @@ import com.openstego.desktop.OpenStegoConfig;
 import com.openstego.desktop.OpenStegoCrypto;
 import com.openstego.desktop.OpenStegoErrors;
 import com.openstego.desktop.OpenStegoException;
+import com.openstego.desktop.OpenStegoPlugin;
 import com.openstego.desktop.image.ImageCodecRegistry;
 import com.openstego.desktop.image.PixelImage;
 import com.openstego.desktop.plugin.template.image.DHImagePluginTemplate;
 import com.openstego.desktop.util.CommonUtil;
+import com.openstego.desktop.util.PositionSeed;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
@@ -142,6 +144,12 @@ public final class MultiCoverPayloadSplitter {
         try {
             config.setUseCompression(false);
             config.setUseEncryption(false);
+            // Parts of encrypted data take the Argon2id position seed. useEncryption is the caller's flag: the
+            // config's own flag was just cleared, because the payload is already encrypted.
+            config.setPositionScheme(
+                    useEncryption && config.hasPassword()
+                            ? PositionSeed.Scheme.ARGON2ID
+                            : PositionSeed.Scheme.LEGACY_MD5);
             int offset = 0;
             for (int i = 0; i < n; i++) {
                 MultiPartSplitManifest manifest = new MultiPartSplitManifest(
@@ -202,7 +210,7 @@ public final class MultiCoverPayloadSplitter {
         int totalParts = -1;
 
         for (int i = 0; i < n; i++) {
-            byte[] raw = plugin.extractData(stegoImages.get(i), stegoFileNames.get(i), null);
+            byte[] raw = extractPart(plugin, config, stegoImages.get(i), stegoFileNames.get(i));
             MultiPartSplitManifest manifest = MultiPartSplitManifest.parse(raw);
 
             if (sessionId == null) {
@@ -285,5 +293,11 @@ public final class MultiCoverPayloadSplitter {
     private static int manifestSizeFor(int partIndex, String fileName) {
         int extra = (partIndex == 0 && fileName != null) ? fileName.getBytes(StandardCharsets.UTF_8).length : 0;
         return MultiPartSplitManifest.FIXED_SIZE + extra;
+    }
+
+    /** Reads one part's raw bytes, with the same legacy-then-Argon2id fallback as a single file. */
+    private static byte[] extractPart(OpenStegoPlugin<?> plugin, OpenStegoConfig config, byte[] data, String name)
+            throws OpenStegoException {
+        return OpenStego.withSeedFallback(config, () -> plugin.extractData(data, name, null));
     }
 }

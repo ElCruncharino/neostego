@@ -41,7 +41,7 @@ class HideState {
     var lsbBits by mutableStateOf(3)
     var showAdvanced by mutableStateOf(false)
     var useCompression by mutableStateOf(true)
-    var useAes256 by mutableStateOf(false)
+    var useAes256 by mutableStateOf(true)
     var splitMode by mutableStateOf(false)
     val splitCovers = mutableStateListOf<Uri>()
     var busy by mutableStateOf(false)

@@ -11,6 +11,7 @@ import com.openstego.desktop.OpenStegoConfig;
 import com.openstego.desktop.OpenStegoException;
 import com.openstego.desktop.util.CompressionCodec;
 import com.openstego.desktop.util.LabelUtil;
+import com.openstego.desktop.util.PositionSeed;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
@@ -37,8 +38,9 @@ public class LSBDataHeader {
     public static final byte[] DATA_STAMP = "OPENSTEGO".getBytes(StandardCharsets.UTF_8);
 
     /**
-     * Header version to distinguish between various versions of data embedding. This should be changed to next
-     * version, in case the logic of embedding data is changed.
+     * Header version byte for the legacy position seed (MD5). The version actually written and checked comes
+     * from the config's {@link com.openstego.desktop.util.PositionSeed.Scheme}: 2 for legacy, 3 for Argon2id.
+     * This constant only sizes the header.
      */
     public static final byte[] HEADER_VERSION = new byte[] {(byte) 2};
 
@@ -131,7 +133,9 @@ public class LSBDataHeader {
             }
 
             n = dataInStream.read(version, 0, versionLen);
-            if (n == -1 || !Arrays.equals(version, HEADER_VERSION)) {
+            // Either version is readable. Which seed the positions used is decided by the caller's retry, and
+            // sequential plugins (no seed) read a version-3 header without caring about the seed.
+            if (n == -1 || !PositionSeed.isKnownHeaderVersion(version[0])) {
                 throw new OpenStegoException(null, LSBPlugin.NAMESPACE, LSBErrors.INVALID_HEADER_VERSION);
             }
 
@@ -202,7 +206,7 @@ public class LSBDataHeader {
         System.arraycopy(DATA_STAMP, 0, out, currIndex, stampLen);
         currIndex += stampLen;
 
-        System.arraycopy(HEADER_VERSION, 0, out, currIndex, versionLen);
+        out[currIndex] = this.config.getPositionScheme().headerVersion();
         currIndex += versionLen;
 
         out[currIndex++] = (byte) ((this.dataLength & 0x000000FF));

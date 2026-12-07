@@ -11,6 +11,7 @@ import com.openstego.desktop.plugin.lsb.MultiPartSplitManifest;
 import com.openstego.desktop.util.CommonUtil;
 import com.openstego.desktop.util.CompressionCodec;
 import com.openstego.desktop.util.LabelUtil;
+import com.openstego.desktop.util.PositionSeed;
 import java.io.*;
 import java.util.ArrayList;
 import java.util.List;
@@ -115,6 +116,10 @@ public class OpenStego {
         if (this.plugin.getPurpose() != OpenStegoPlugin.Purpose.DATA_HIDING) {
             throw new OpenStegoException(null, OpenStego.NAMESPACE, OpenStegoErrors.PLUGIN_DOES_NOT_SUPPORT_DH);
         }
+
+        // Encrypted output takes the Argon2id position seed; unencrypted output keeps the legacy seed.
+        boolean encrypted = this.config.isUseEncryption() && this.config.hasPassword();
+        this.config.setPositionScheme(encrypted ? PositionSeed.Scheme.ARGON2ID : PositionSeed.Scheme.LEGACY_MD5);
 
         try {
             if (this.config.isUseCompression()) {
@@ -255,9 +260,16 @@ public class OpenStego {
         List<Object> output = new ArrayList<>();
 
         try {
+            // Old and unencrypted files use the legacy seed; newer encrypted output retries with Argon2id.
+            List<Object> head = withSeedFallback(this.config, () -> {
+                List<Object> pair = new ArrayList<>();
+                pair.add(this.plugin.extractMsgFileName(stegoData, stegoFileName));
+                pair.add(this.plugin.extractData(stegoData, stegoFileName, null));
+                return pair;
+            });
             // Add file name as first element of output list
-            output.add(this.plugin.extractMsgFileName(stegoData, stegoFileName));
-            msg = this.plugin.extractData(stegoData, stegoFileName, null);
+            output.add(head.get(0));
+            msg = (byte[]) head.get(1);
 
             // A lone part of a multi-cover split looks like this: its manifest was embedded as
             // ordinary (uncompressed/unencrypted) payload, so without this check it would silently
@@ -299,6 +311,36 @@ public class OpenStego {
         }
 
         return output;
+    }
+
+    /** One read attempt. {@link #withSeedFallback} may run it twice. */
+    @FunctionalInterface
+    public interface SeedAttempt<T> {
+        T run() throws OpenStegoException;
+    }
+
+    /**
+     * Runs a read under the legacy position seed. If it fails and a password was given, runs it again under
+     * the Argon2id seed that newer encrypted output uses. Failure modes differ by plugin (bad header, unreadable
+     * image data), so any failure qualifies. If the Argon2id attempt also fails, its error is the one reported.
+     * Used by single-file extraction here and by the multi-cover splitter, so the two cannot drift apart.
+     *
+     * @param config  Config whose position scheme is set for each attempt
+     * @param attempt The read to run
+     * @return The attempt's result
+     * @throws OpenStegoException The Argon2id attempt's error, or the legacy error when there is no password
+     */
+    public static <T> T withSeedFallback(OpenStegoConfig config, SeedAttempt<T> attempt) throws OpenStegoException {
+        config.setPositionScheme(PositionSeed.Scheme.LEGACY_MD5);
+        try {
+            return attempt.run();
+        } catch (OpenStegoException ex) {
+            if (!config.hasPassword()) {
+                throw ex;
+            }
+            config.setPositionScheme(PositionSeed.Scheme.ARGON2ID);
+            return attempt.run();
+        }
     }
 
     /**

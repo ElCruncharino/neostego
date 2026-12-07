@@ -108,8 +108,8 @@ fun HideScreen(algorithms: List<AlgoInfo>) {
     var modeIndex by remember { mutableStateOf(0) }
     // Default to Adaptive (the most secure image algorithm) when present.
     var algorithm by remember { mutableStateOf(algorithms.firstOrNull { it.name == "Adaptive" } ?: algorithms.firstOrNull()) }
-    // Default to AES128 encryption (which makes the password required).
-    var encIndex by remember { mutableStateOf(1) }
+    // Default to AES256 encryption (which makes the password required).
+    var encIndex by remember { mutableStateOf(2) }
     var password by remember { mutableStateOf("") }
     var confirmPassword by remember { mutableStateOf("") }
     var showPw by remember { mutableStateOf(false) }

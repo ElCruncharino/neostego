@@ -229,8 +229,9 @@ public class AlgorithmMatrixTest {
 
             DHImagePluginTemplate<OpenStegoConfig> extractPlugin =
                     freshPlugin(scenario, WRONG_PASSWORD.toCharArray(), enc);
-            OpenStegoException ex =
-                    assertThrows(OpenStegoException.class, () -> new OpenStego(extractPlugin, extractPlugin.getConfig())
+            OpenStegoException ex = assertThrows(
+                    OpenStegoException.class,
+                    () -> new OpenStego(extractPlugin, extractPlugin.getConfig())
                             .extractData(stego, "stego." + coverExt(scenario)));
             assertNotNull(ex.getMessage(), "exception message must build without crashing");
         } else {

@@ -13,7 +13,6 @@ import com.openstego.desktop.plugin.lsb.LSBConfig;
 import com.openstego.desktop.plugin.lsb.LSBDataHeader;
 import com.openstego.desktop.plugin.lsb.LSBErrors;
 import com.openstego.desktop.plugin.lsb.LSBPlugin;
-import com.openstego.desktop.util.StringUtil;
 import java.io.OutputStream;
 import java.security.SecureRandom;
 import java.util.HashSet;
@@ -77,7 +76,7 @@ public class RandomLSBMatchOutputStream extends OutputStream {
         this.fileName = fileName;
 
         // Initialize position PRNG with seed generated from the password (same as the reader)
-        this.rand = new Random(StringUtil.passwordHash(config.getPassword()));
+        this.rand = new Random(config.positionSeed());
         writeHeader();
     }
 

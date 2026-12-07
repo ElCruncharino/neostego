@@ -18,6 +18,12 @@ repositories {
     mavenCentral()
 }
 
+dependencies {
+    // Argon2id for the position seed of encrypted output (PositionSeed). The lightweight API only;
+    // no provider is registered, so it does not clash with Android's built-in BouncyCastle.
+    implementation 'org.bouncycastle:bcprov-jdk18on:1.87'
+}
+
 java {
     toolchain {
         languageVersion = JavaLanguageVersion.of(21)

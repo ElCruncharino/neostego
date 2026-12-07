@@ -16,6 +16,7 @@ import com.openstego.desktop.image.jpeg.JpegImage;
 import com.openstego.desktop.plugin.lsb.LSBDataHeader;
 import com.openstego.desktop.plugin.template.image.DHImagePluginTemplate;
 import com.openstego.desktop.util.LabelUtil;
+import com.openstego.desktop.util.PositionSeed;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -282,6 +283,9 @@ public class F5Plugin extends DHImagePluginTemplate<F5Config> {
         char[] pw = this.config.getPassword();
         if (pw == null || pw.length == 0) {
             return new byte[0];
+        }
+        if (this.config.getPositionScheme() == PositionSeed.Scheme.ARGON2ID) {
+            return this.config.positionKey();
         }
         return new String(pw).getBytes(StandardCharsets.UTF_8);
     }
