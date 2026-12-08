@@ -16,7 +16,12 @@ plugins {
 
 android {
     namespace = 'com.elcruncharino.neostego'
-    compileSdk = 37
+    compileSdk {
+        version = release(37) {
+            // androidx.compose.animation 1.13.0 needs API 37.1 or later
+            minorApiLevel = 1
+        }
+    }
 
     defaultConfig {
         applicationId = 'com.elcruncharino.neostego'
