@@ -11,6 +11,31 @@ compatible with upstream OpenStego (enforced by regression tests).
 
 ## [Unreleased]
 
+## [1.4.0] — 2026-12-10
+
+Stronger encryption defaults for hidden data. Newer encrypted files use a
+new format that older NeoStego versions cannot open.
+
+### Changed
+- **Encrypted output uses a stronger position seed.** The password now
+  feeds Argon2id (a memory-hard password function) instead of plain MD5, so
+  guessing passwords from a stego file costs much more. This is header
+  version 3. Unencrypted output and files made by older versions are
+  unchanged and still open.
+- **AES-256 is the default** for encryption in the desktop, command-line,
+  Compose and Android apps. AES-128 is still available.
+
+### Compatibility
+- Files encrypted with 1.4.0 do not open in 1.3.x or older. Update before
+  you share them with anyone on an older version.
+- Files made by 1.3.x and older still open in 1.4.0, with no action needed.
+
+### Fixed
+- **Android build works on the current Compose animation library**, which
+  needs compile API 37.1.
+- **Android no longer asks for the INTERNET permission**, even through
+  bundled libraries.
+
 ## [1.3.1] — 2026-09-14
 
 ### Fixed
