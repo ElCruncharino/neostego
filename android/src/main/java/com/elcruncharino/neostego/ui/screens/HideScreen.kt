@@ -23,6 +23,7 @@ import androidx.compose.material3.Slider
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.rememberSliderState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -446,11 +447,8 @@ fun HideScreen(appState: AppState) {
                     if (s.algorithm == StegoEngine.Algorithm.SI_UNIWARD) {
                         Spacer(Modifier.height(12.dp))
                         Text(stringResource(R.string.label_jpeg_quality, s.jpegQuality), fontWeight = FontWeight.SemiBold)
-                        Slider(
-                            value = s.jpegQuality.toFloat(),
-                            onValueChange = { s.jpegQuality = it.toInt() },
-                            valueRange = 50f..100f,
-                        )
+                        val jpegState = rememberSliderState(s.jpegQuality.toFloat(), 0, 50f..100f)
+                        Slider(state = jpegState, onValueChange = { s.jpegQuality = it.toInt() })
                         Text(
                             stringResource(R.string.hint_jpeg_quality),
                             style = MaterialTheme.typography.bodySmall,
@@ -483,22 +481,22 @@ fun HideScreen(appState: AppState) {
                                 if (s.adaptiveCmd) {
                                     Spacer(Modifier.height(8.dp))
                                     Text(stringResource(R.string.label_clustering_strength, "%.1f".format(s.adaptiveCmdMu)))
-                                    Slider(
-                                        value = s.adaptiveCmdMu.toFloat(),
-                                        onValueChange = { s.adaptiveCmdMu = it.toDouble() },
-                                        valueRange = 1f..9f,
-                                        steps = 7,
+                                    val muState = rememberSliderState(
+                                        s.adaptiveCmdMu.toFloat(),
+                                        7,
+                                        1f..9f,
                                     )
+                                    Slider(state = muState, onValueChange = { s.adaptiveCmdMu = it.toDouble() })
                                 }
                             } else { // LSB matching
                                 Spacer(Modifier.height(8.dp))
                                 Text(stringResource(R.string.label_bits_per_channel, s.lsbBits))
-                                Slider(
-                                    value = s.lsbBits.toFloat(),
-                                    onValueChange = { s.lsbBits = it.toInt() },
-                                    valueRange = 1f..8f,
-                                    steps = 6,
+                                val bitsState = rememberSliderState(
+                                    s.lsbBits.toFloat(),
+                                    6,
+                                    1f..8f,
                                 )
+                                Slider(state = bitsState, onValueChange = { s.lsbBits = it.toInt() })
                                 Text(
                                     stringResource(R.string.hint_bits_per_channel),
                                     style = MaterialTheme.typography.bodySmall,

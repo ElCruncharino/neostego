@@ -20,6 +20,7 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
+import androidx.compose.material3.rememberSliderState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.rememberCoroutineScope
@@ -297,13 +298,10 @@ fun WatermarkScreen(appState: AppState) {
                         if (s.outputJpeg) {
                             Spacer(Modifier.height(8.dp))
                             Text(stringResource(R.string.label_jpeg_quality, s.jpegQuality), fontWeight = FontWeight.SemiBold)
-                            Slider(
-                                value = s.jpegQuality.toFloat(),
-                                onValueChange = { s.jpegQuality = it.toInt() },
-                                // 1-100, matching Swing's EmbedWatermarkPanel slider - unlike SI-UNIWARD
-                                // data hiding, watermarking has no algorithmic floor on usable quality.
-                                valueRange = 1f..100f,
-                            )
+                            // 1-100, matching Swing's EmbedWatermarkPanel slider - unlike SI-UNIWARD
+                            // data hiding, watermarking has no algorithmic floor on usable quality.
+                            val qualityState = rememberSliderState(s.jpegQuality.toFloat(), 0, 1f..100f)
+                            Slider(state = qualityState, onValueChange = { s.jpegQuality = it.toInt() })
                         }
                     }
                 }
