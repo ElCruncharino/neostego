@@ -17,9 +17,9 @@ import java.util.ResourceBundle;
  */
 public class LabelUtil {
     /**
-     * Static variable to hold the map of labels loaded from resource files
+     * Bundle base names per namespace; each lookup resolves the bundle for the current locale
      */
-    private static final Map<String, ResourceBundle> map = new HashMap<>();
+    private static final Map<String, String> bundleNames = new HashMap<>();
 
     /**
      * Static variable to store the namespace map
@@ -33,7 +33,9 @@ public class LabelUtil {
      * @param bundle    Resource bundle name
      */
     public static void addNamespace(String namespace, String bundle) {
-        map.put(namespace, ResourceBundle.getBundle(bundle, Locale.getDefault()));
+        // Fail early on a missing bundle, as before; the bundle itself is resolved on each lookup
+        ResourceBundle.getBundle(bundle, Locale.getDefault());
+        bundleNames.put(namespace, bundle);
     }
 
     /**
@@ -76,8 +78,12 @@ public class LabelUtil {
         if (key == null) {
             return "?" + this.namespace + "?";
         }
-        ResourceBundle bundle = map.get(this.namespace);
-        return bundle == null ? key : bundle.getString(key);
+        // Resolved with the current default locale on every lookup, so labels follow a language
+        // change made after startup. ResourceBundle caches the loaded bundles itself.
+        String bundleName = bundleNames.get(this.namespace);
+        return bundleName == null
+                ? key
+                : ResourceBundle.getBundle(bundleName, Locale.getDefault()).getString(key);
     }
 
     /**

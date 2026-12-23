@@ -77,9 +77,9 @@ public class UILocale {
     }
 
     /**
-     * Installs the given language mode as the JVM default locale. Must run before any {@code
-     * LabelUtil.addNamespace} call, since resource bundles are loaded using {@link
-     * Locale#getDefault()} at that moment.
+     * Installs the given language mode as the JVM default locale. Core labels are looked up with
+     * {@link Locale#getDefault()} on each call, so they follow this change; components that copied
+     * a label into their own state must be rebuilt to pick it up.
      *
      * @param mode Language mode ({@link #SYSTEM}, {@link #EN}, {@link #ZH}, {@link #JA} or {@link #FR})
      */

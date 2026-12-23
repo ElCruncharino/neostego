@@ -115,8 +115,6 @@ private fun launchComposeUi() {
     // until a Hide/Watermark/Extract actually ran, so an early overwrite prompt showed raw label keys.
     OpenStego.init()
     PluginManager.loadPlugins()
-    val dhAlgorithms = dataHidingAlgorithms()
-    val wmAlgorithms = watermarkingAlgorithms()
     val uiScale = detectUiScale()
     // Size the window to a fraction of the PRIMARY display and let Compose center it there, so it
     // always opens on the user's main monitor (maximizing was landing it on a secondary output).
@@ -131,6 +129,9 @@ private fun launchComposeUi() {
     application {
         var themeMode by remember { mutableStateOf(loadThemeMode()) }
         var languageMode by remember { mutableStateOf(loadLanguageMode()) }
+        // Core algorithm descriptions are copied out of the plugins, so rebuild them on a language change
+        val dhAlgorithms = remember(languageMode) { dataHidingAlgorithms() }
+        val wmAlgorithms = remember(languageMode) { watermarkingAlgorithms() }
         var dest by remember { mutableStateOf(Destination.HIDE) }
         val dark = when (themeMode) {
             ThemeMode.SYSTEM -> isSystemInDarkTheme()
