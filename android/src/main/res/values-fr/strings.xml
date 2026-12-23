@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NeoStego</string>
+    <!-- Labels shown in another app's share sheet (one per labeled share target) -->
+    <string name="share_target_hide">Dissimuler avec NeoStego</string>
+    <string name="share_target_reveal">Révéler avec NeoStego</string>
+    <!-- Long-press launcher shortcuts -->
+    <string name="shortcut_hide_short">Dissimuler</string>
+    <string name="shortcut_hide_long">Dissimuler un fichier</string>
+    <string name="shortcut_reveal_short">Révéler</string>
+    <string name="shortcut_reveal_long">Révéler un fichier</string>
+
+    <!-- Top bar / bottom nav (StegoScaffold) -->
+    <string name="cd_more_options">Plus</string>
+    <string name="menu_about">À propos</string>
+    <string name="nav_hide">Dissimuler</string>
+    <string name="nav_reveal">Révéler</string>
+    <string name="nav_mark">Marquer</string>
+    <string name="nav_settings">Réglages</string>
+
+    <!-- About dialog -->
+    <string name="about_title">NeoStego</string>
+    <string name="about_title_versioned">NeoStego %1$s</string>
+    <string name="about_description">Dissimulez des fichiers dans des images ou de l’audio, et intégrez ou vérifiez des filigranes robustes. Tout le traitement se fait sur l’appareil.</string>
+    <string name="about_license">Basé sur OpenStego de Samir Vaidya. Distribué sous licence publique générale GNU version 2.</string>
+    <string name="about_acknowledgement">Le tatouage numérique repose sur du code de Peter Meerwald (Digital Image Watermarking in the Wavelet Transfer Domain, université de Salzbourg, 2001).</string>
+    <string name="btn_close">Fermer</string>
+
+    <!-- Shared toasts / errors (Hide, Reveal, Watermark screens) -->
+    <string name="toast_saved_file">%1$s enregistré</string>
+    <string name="error_saving">Erreur d’enregistrement : %1$s</string>
+    <string name="error_sharing">Partage impossible : %1$s</string>
+    <string name="share_chooser_title">Partager</string>
+
+    <!-- Hide screen -->
+    <string name="hide_screen_subtitle">Dissimuler un fichier dans un support</string>
+    <string name="error_need_two_covers">Choisissez au moins deux images support pour la répartition</string>
+    <string name="error_choose_file_to_hide">Choisissez d’abord un fichier à dissimuler</string>
+    <string name="toast_saved_stego_images">%1$d images contenant les données cachées enregistrées</string>
+    <string name="error_failed_to_hide">Échec de la dissimulation des données</string>
+    <string name="error_choose_cover_file">Choisissez d’abord un fichier support</string>
+    <string name="label_cover_images_split">Images support (répartition)</string>
+    <string name="label_cover_images_split_jpeg">Images support (répartition, JPEG)</string>
+    <string name="split_images_selected">%1$d images sélectionnées</string>
+    <string name="hint_split_covers">Choisissez deux images ou plus ; le fichier est réparti entre elles</string>
+    <string name="hint_split_covers_jpeg">Choisissez deux JPEG existants ou plus ; le fichier est réparti entre eux</string>
+    <string name="label_cover_file">Fichier support</string>
+    <string name="hint_cover_file">Choisissez une image ou un fichier audio WAV. Les méthodes ci-dessous s’adaptent à votre choix.</string>
+    <string name="capacity_estimate">Peut dissimuler environ %1$s dans cette image</string>
+    <string name="label_file_to_hide">Fichier à dissimuler</string>
+    <string name="hint_file_to_hide">Tout fichier (document, photo, etc.)</string>
+    <string name="hide_method_title">Méthode de dissimulation</string>
+    <string name="algo_si_uniward_title">SI-UNIWARD (JPEG)</string>
+    <string name="algo_si_uniward_subtitle">Stéganographie JPEG à information latérale. Enregistre un JPEG et offre la meilleure résistance aux détecteurs modernes à faible taux d’insertion.</string>
+    <string name="algo_j_uniward_title">J-UNIWARD (support JPEG)</string>
+    <string name="algo_j_uniward_subtitle">Dissimule directement dans un JPEG existant. Plus rapide et sans besoin de l’image originale non compressée, mais moins discrète que SI-UNIWARD.</string>
+    <string name="algo_f5_title">F5 (support JPEG)</string>
+    <string name="algo_f5_subtitle">Stéganographie JPEG classique et rapide, par codage matriciel. Convient aux petites charges utiles dans un JPEG existant.</string>
+    <string name="algo_adaptive_title">Adaptive (PNG)</string>
+    <string name="algo_adaptive_subtitle">HILL + STC : dissimule les modifications dans les zones texturées pour résister à l’analyse statistique et à l’analyse par IA. PNG sans perte, capacité plus faible.</string>
+    <string name="algo_lsb_matching_title">LSB matching (PNG)</string>
+    <string name="algo_lsb_matching_subtitle">Capacité plus élevée et plus rapide ; résiste à la stéganalyse classique. PNG sans perte.</string>
+    <string name="algo_audio_wav_title">Audio (WAV)</string>
+    <string name="algo_audio_wav_subtitle">Dissimule les données dans les échantillons d’un fichier WAV PCM non compressé. Le résultat est un WAV ; choisissez un fichier audio comme support ci-dessus.</string>
+    <string name="hint_algo_too_small">Votre image support est trop petite pour le fichier à dissimuler</string>
+    <string name="label_jpeg_quality">Qualité JPEG : %1$d</string>
+    <string name="hint_jpeg_quality">Une qualité plus élevée conserve les détails mais alourdit le fichier ; 90 est une bonne valeur par défaut.</string>
+    <string name="btn_advanced_expanded">Avancé ▴</string>
+    <string name="btn_advanced_collapsed">Avancé ▾</string>
+    <string name="label_cluster_changes">Modifications groupées (CMD)</string>
+    <string name="hint_cluster_changes">Synchronise les modifications voisines pour une résistance légèrement meilleure. Laissez activé, sauf pour reproduire d’anciens résultats.</string>
+    <string name="label_clustering_strength">Force du regroupement (mu) : %1$s</string>
+    <string name="label_bits_per_channel">Bits par canal : %1$d</string>
+    <string name="hint_bits_per_channel">Plus de bits stockent davantage de données mais se détectent plus facilement ; 3 est un bon compromis.</string>
+    <string name="label_compress_payload">Compresser la charge utile</string>
+    <string name="hint_compress_payload">Compresse les données avant la dissimulation. Réduit souvent leur taille ; à désactiver pour les fichiers déjà compressés.</string>
+    <string name="label_use_aes256">Utiliser AES-256</string>
+    <string name="hint_use_aes256">Taille de clé plus robuste que l’AES-128 par défaut. S’applique uniquement si un mot de passe est défini.</string>
+    <string name="label_split_across_covers">Répartir sur plusieurs supports</string>
+    <string name="hint_split_across_covers">Répartit un fichier sur plusieurs images (choisissez-en deux ou plus ci-dessus). Chaque image contient une partie ; gardez-les toutes pour révéler le fichier.</string>
+    <string name="label_store_filename">Enregistrer le nom du fichier d’origine</string>
+    <string name="hint_store_filename">Le nom est enregistré sans chiffrement. Désactivez-le pour le garder privé ; le fichier sera révélé sous un nom générique.</string>
+    <string name="note_jpeg_share">Partagez le JPEG enregistré tel quel. Ne l’ouvrez pas et ne le réenregistrez pas : une nouvelle compression du JPEG détruit les données cachées.</string>
+    <string name="note_wav_share">Gardez le WAV enregistré tel quel pour le partager. Le convertir en MP3, AAC ou tout autre format audio avec pertes détruit les données cachées.</string>
+    <string name="note_png_share">Gardez le PNG enregistré tel quel pour le partager. Le réenregistrer ou l’envoyer en JPEG (ou tout autre format avec pertes) détruit les données cachées.</string>
+    <string name="btn_hide">Dissimuler</string>
+
+    <!-- Reveal screen -->
+    <string name="reveal_screen_subtitle">Révéler un fichier caché dans un support</string>
+    <string name="error_choose_stego_file">Choisissez d’abord un fichier contenant les données cachées</string>
+    <string name="error_failed_to_reveal">Échec de la révélation des données</string>
+    <string name="error_need_two_stego_files">Choisissez au moins deux images contenant les données cachées pour les reconstituer</string>
+    <string name="label_stego_file">Fichier contenant les données cachées</string>
+    <string name="hint_stego_file">Une image ou un WAV contenant des données cachées</string>
+    <string name="label_stego_files_split">Images contenant les données cachées (répartition)</string>
+    <string name="hint_stego_files_split">Choisissez toutes les images sur lesquelles le fichier a été réparti ; l’ordre n’a pas d’importance</string>
+    <string name="label_reassemble_split">Reconstituer à partir de plusieurs images</string>
+    <string name="hint_reassemble_split">Activez si ce fichier a été dissimulé dans plusieurs images (à choisir ci-dessous), et non dans une seule</string>
+    <string name="btn_reveal">Révéler</string>
+
+    <!-- Watermark screen -->
+    <string name="error_enter_password_signature">Saisissez un mot de passe pour générer la signature</string>
+    <string name="error_failed_generate_signature">Échec de la génération de la signature</string>
+    <string name="error_choose_image_watermark">Choisissez une image à marquer</string>
+    <string name="error_choose_signature_file">Choisissez le fichier de signature</string>
+    <string name="error_image_too_large_watermark">Cette image est trop grande pour être marquée sur cet appareil. Essayez une image plus petite.</string>
+    <string name="error_failed_embed_watermark">Échec de l’intégration du filigrane</string>
+    <string name="error_choose_image_check">Choisissez l’image à vérifier</string>
+    <string name="error_image_too_large_check">Cette image est trop grande pour être vérifiée sur cet appareil. Essayez une image plus petite.</string>
+    <string name="error_failed_verify_watermark">Échec de la vérification du filigrane</string>
+    <string name="watermark_mode_generate">Générer</string>
+    <string name="watermark_mode_embed">Intégrer</string>
+    <string name="watermark_mode_verify">Vérifier</string>
+    <string name="watermark_desc_generate">Créer un fichier de signature protégé par mot de passe pour le marquage</string>
+    <string name="watermark_desc_embed">Intégrer une signature dans une image comme filigrane robuste</string>
+    <string name="watermark_desc_verify">Vérifier si une image contient un filigrane</string>
+    <string name="label_algorithm">Algorithme</string>
+    <string name="algo_dwt_svd_title">DWT-SVD (recommandé)</string>
+    <string name="algo_dwt_svd_subtitle">Filigrane moderne aveugle et multi-bits. Résiste à la recompression JPEG, au bruit, au flou et aux petits recadrages.</string>
+    <string name="algo_dwt_dugad_title">DWT-Dugad</string>
+    <string name="algo_dwt_dugad_subtitle">Filigrane classique à étalement de spectre dans les ondelettes, détecté par corrélation.</string>
+    <string name="algo_dwt_xie_title">DWT-Xie</string>
+    <string name="algo_dwt_xie_subtitle">Filigrane par ondelettes intégré dans la sous-bande d’approximation.</string>
+    <string name="hint_signature_password">Le même mot de passe produit toujours la même signature. Conservez le fichier .sig : il est nécessaire pour intégrer et vérifier le filigrane.</string>
+    <string name="label_image_to_watermark">Image à marquer</string>
+    <string name="hint_image_to_watermark">L’image dans laquelle le filigrane est intégré</string>
+    <string name="label_signature_file">Fichier de signature</string>
+    <string name="hint_signature_file_generate">Le .sig produit par la génération</string>
+    <string name="label_output_jpeg">JPEG en sortie</string>
+    <string name="hint_output_jpeg">Les filigranes robustes survivent au JPEG, un JPEG plus léger convient donc. Désactivé, enregistre un PNG sans perte.</string>
+    <string name="label_image_to_check">Image à vérifier</string>
+    <string name="hint_image_to_check">L’image à tester pour détecter un filigrane</string>
+    <string name="hint_signature_file_verify">Le .sig que l’image doit contenir</string>
+    <string name="verdict_present">Filigrane présent</string>
+    <string name="verdict_weak">Filigrane faible ou incertain</string>
+    <string name="verdict_absent">Aucun filigrane détecté</string>
+    <string name="verdict_correlation_detail">Corrélation %1$.2f (forte ≥ %2$.2f, faible ≥ %3$.2f)</string>
+
+    <!-- Settings screen -->
+    <string name="settings_subtitle">Personnalisez l’apparence. Vos choix sont enregistrés sur cet appareil.</string>
+    <string name="label_theme">Thème</string>
+    <string name="theme_system">Système</string>
+    <string name="theme_light">Clair</string>
+    <string name="theme_dark">Sombre</string>
+    <string name="label_language">Langue</string>
+    <string name="label_dynamic_color">Couleurs dynamiques</string>
+    <string name="hint_dynamic_color">Adapte les couleurs au fond d’écran. Désactivez pour utiliser une couleur fixe ci-dessous.</string>
+    <string name="label_accent_color">Couleur d’accent</string>
+    <string name="hint_accent_color">Choisissez une couleur d’accent fixe pour l’application.</string>
+    <string name="label_default_color">Par défaut</string>
+
+    <!-- Shared components -->
+    <string name="btn_choose">Choisir</string>
+    <string name="btn_change">Modifier</string>
+    <string name="cd_choose_item">Choisir %1$s</string>
+    <string name="cd_change_item">Modifier %1$s</string>
+    <string name="output_ready">Prêt : %1$s</string>
+    <string name="btn_save">Enregistrer</string>
+    <string name="btn_share">Partager</string>
+    <string name="label_password_optional">Mot de passe (facultatif)</string>
+    <string name="cd_password_optional">Mot de passe, facultatif</string>
+    <string name="label_password_required">Mot de passe</string>
+    <string name="cd_password_required">Mot de passe, obligatoire</string>
+    <string name="label_password_confirm">Confirmer le mot de passe</string>
+    <string name="cd_password_confirm">Confirmer le mot de passe</string>
+    <string name="error_passwords_do_not_match">Les mots de passe ne correspondent pas</string>
+    <string name="btn_show_password">Afficher</string>
+    <string name="btn_hide_password">Masquer</string>
+    <string name="label_working">En cours…</string>
+    <string name="label_working_pct">En cours… %1$d %%</string>
+    <string name="label_working_pct_eta">En cours… %1$d %% · %2$s</string>
+    <string name="eta_seconds">~%1$d s</string>
+    <string name="eta_minutes_seconds">~%1$d min %2$d s</string>
+    <string name="error_image_too_large_generic">Cette image est extrêmement grande (environ %1$.0f mégapixels) et dépasse la mémoire disponible pour l’application. Essayez une image plus petite.</string>
+    <string name="error_unable_to_read_file">Impossible de lire le fichier sélectionné</string>
+    <string name="error_unable_to_write_location">Impossible d’écrire à l’emplacement sélectionné</string>
+</resources>

@@ -6,8 +6,10 @@
 package com.elcruncharino.neostego
 
 import android.app.Application
+import androidx.appcompat.app.AppCompatDelegate
 import com.openstego.desktop.OpenStego
 import com.openstego.desktop.image.ImageCodecRegistry
+import java.util.Locale
 import com.openstego.desktop.plugin.jpeguniward.UniwardCostAccelerator as CoreUniwardCostAccelerator
 
 /**
@@ -25,6 +27,10 @@ class NeoStegoApp : Application() {
         if (UniwardCostAccelerator.available) {
             CoreUniwardCostAccelerator.set(UniwardCostAccelerator)
         }
+        // Core messages are looked up with the JVM default locale, which the in-app language setting does not
+        // change by itself. Follow the app's language here so core messages (wrong password, invalid file and
+        // so on) are in the same language as the screens. A language change applies after the next launch.
+        AppCompatDelegate.getApplicationLocales().get(0)?.let { Locale.setDefault(it) }
         // Ensure core label namespaces / error codes are registered
         OpenStego.init()
     }

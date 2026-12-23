@@ -51,7 +51,7 @@ import com.elcruncharino.neostego.ui.AppState
 import com.elcruncharino.neostego.ui.components.SegmentedButtonGroup
 
 /** Language tags offered by the in-app language switcher, in display order (System first). */
-private val LANGUAGE_TAGS = listOf(null, "en", "zh", "ja")
+private val LANGUAGE_TAGS = listOf(null, "en", "fr", "zh", "ja")
 
 /** Preset seed colours offered in the palette picker. */
 private val SEED_PRESETS = listOf(
@@ -115,7 +115,7 @@ fun SettingsScreen(appState: AppState) {
                 var expanded by remember { mutableStateOf(false) }
                 // A dropdown rather than a segmented row: this list only grows as more languages
                 // are translated, and a row of segments doesn't scale past a handful of options.
-                val labels = listOf(stringResource(R.string.theme_system), "English", "中文", "日本語")
+                val labels = listOf(stringResource(R.string.theme_system), "English", "Français", "中文", "日本語")
                 val shape = RoundedCornerShape(8.dp)
                 Row(
                     modifier = Modifier
