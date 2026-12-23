@@ -153,4 +153,11 @@
     <string name="verdict_watermark_absent">未检测到水印</string>
     <string name="verdict_failed_title">失败</string>
     <string name="verdict_verification_failed">验证失败</string>
+    <string name="filter_files">文件</string>
+    <string name="filter_cover_files">载体文件</string>
+    <string name="filter_stego_files">隐写文件</string>
+    <string name="filter_stego_parts">拆分的隐写文件</string>
+    <string name="filter_signature">签名</string>
+    <string name="filter_watermarked">带水印文件</string>
+    <string name="filter_image_files">图像文件</string>
 </resources>
