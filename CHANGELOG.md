@@ -21,6 +21,7 @@ reporting the problems below. The on-disk format is unchanged.
 - French translation for the desktop (Swing and Compose), Android and the core
   messages. Pick Français in Settings. Android lists it with English, Chinese
   and Japanese.
+- Chinese and Japanese for the new input messages and file filters.
 
 ### Fixed
 - **BMP output failed for watermarks:** saving a DWT-SVD watermark as BMP failed
