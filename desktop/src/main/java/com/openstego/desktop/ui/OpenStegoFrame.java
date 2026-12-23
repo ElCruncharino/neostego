@@ -48,6 +48,7 @@ public class OpenStegoFrame extends JFrame {
     private JRadioButtonMenuItem languageEnMenuItem;
     private JRadioButtonMenuItem languageZhMenuItem;
     private JRadioButtonMenuItem languageJaMenuItem;
+    private JRadioButtonMenuItem languageFrMenuItem;
     private JMenu helpMenu;
     private JMenuItem helpAboutMenuItem;
 
@@ -153,11 +154,13 @@ public class OpenStegoFrame extends JFrame {
             ButtonGroup languageGroup = new ButtonGroup();
             languageGroup.add(getLanguageSystemMenuItem());
             languageGroup.add(getLanguageEnMenuItem());
+            languageGroup.add(getLanguageFrMenuItem());
             languageGroup.add(getLanguageZhMenuItem());
             languageGroup.add(getLanguageJaMenuItem());
             languageMenu.add(getLanguageSystemMenuItem());
             languageMenu.addSeparator();
             languageMenu.add(getLanguageEnMenuItem());
+            languageMenu.add(getLanguageFrMenuItem());
             languageMenu.add(getLanguageZhMenuItem());
             languageMenu.add(getLanguageJaMenuItem());
 
@@ -237,6 +240,20 @@ public class OpenStegoFrame extends JFrame {
     }
 
     /**
+     * Getter method for languageFrMenuItem
+     *
+     * @return languageFrMenuItem
+     */
+    public JRadioButtonMenuItem getLanguageFrMenuItem() {
+        if (this.languageFrMenuItem == null) {
+            this.languageFrMenuItem = new JRadioButtonMenuItem("Français");
+            this.languageFrMenuItem.setSelected(UILocale.FR.equals(UILocale.current()));
+            this.languageFrMenuItem.addActionListener(e -> switchLanguage(UILocale.FR));
+        }
+        return this.languageFrMenuItem;
+    }
+
+    /**
      * Getter method for languageZhMenuItem
      *
      * @return languageZhMenuItem
@@ -268,8 +285,8 @@ public class OpenStegoFrame extends JFrame {
      * Persists the selected language mode and tells the user a restart is needed for it to take
      * effect.
      *
-     * @param mode Language mode ({@link UILocale#SYSTEM}, {@link UILocale#EN}, {@link UILocale#ZH}
-     *     or {@link UILocale#JA})
+     * @param mode Language mode ({@link UILocale#SYSTEM}, {@link UILocale#EN}, {@link UILocale#ZH},
+     *     {@link UILocale#JA} or {@link UILocale#FR})
      */
     private void switchLanguage(String mode) {
         UILocale.switchTo(mode);

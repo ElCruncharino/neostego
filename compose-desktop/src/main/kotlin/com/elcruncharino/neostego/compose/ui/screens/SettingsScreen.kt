@@ -42,7 +42,7 @@ import java.net.URI
 
 private const val HOMEPAGE = "https://github.com/ElCruncharino/neostego"
 
-private val LANGUAGE_MODES = listOf(UILocale.SYSTEM, UILocale.EN, UILocale.ZH, UILocale.JA)
+private val LANGUAGE_MODES = listOf(UILocale.SYSTEM, UILocale.EN, UILocale.FR, UILocale.ZH, UILocale.JA)
 
 @Composable
 fun SettingsScreen(
@@ -62,7 +62,7 @@ fun SettingsScreen(
         SectionLabel(stringResource(Res.string.section_language))
         // A dropdown rather than a segmented row: this list only grows as more languages are
         // translated, and a row of segments doesn't scale past a handful of options.
-        val languageLabels = listOf(stringResource(Res.string.theme_system), "English", "中文", "日本語")
+        val languageLabels = listOf(stringResource(Res.string.theme_system), "English", "Français", "中文", "日本語")
         KeyboardDropdown(
             displayText = languageLabels[LANGUAGE_MODES.indexOf(languageMode).coerceAtLeast(0)],
             options = languageLabels,

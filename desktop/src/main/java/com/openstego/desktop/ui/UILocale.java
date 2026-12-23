@@ -39,6 +39,11 @@ public class UILocale {
     public static final String JA = "ja";
 
     /**
+     * Identifier for French
+     */
+    public static final String FR = "fr";
+
+    /**
      * The JVM's default locale as captured at class-load time, before {@link #install} ever changes
      * it. Used to restore the OS-provided locale when {@link #SYSTEM} is selected.
      */
@@ -54,7 +59,7 @@ public class UILocale {
     /**
      * Returns the currently configured language mode, defaulting to {@link #SYSTEM} when unset.
      *
-     * @return Language mode ({@link #SYSTEM}, {@link #EN}, {@link #ZH} or {@link #JA})
+     * @return Language mode ({@link #SYSTEM}, {@link #EN}, {@link #ZH}, {@link #JA} or {@link #FR})
      */
     public static String current() {
         String lang = UserPreferences.getString(PREF_KEY);
@@ -62,7 +67,10 @@ public class UILocale {
             return SYSTEM;
         }
         lang = lang.trim();
-        if (EN.equalsIgnoreCase(lang) || ZH.equalsIgnoreCase(lang) || JA.equalsIgnoreCase(lang)) {
+        if (EN.equalsIgnoreCase(lang)
+                || ZH.equalsIgnoreCase(lang)
+                || JA.equalsIgnoreCase(lang)
+                || FR.equalsIgnoreCase(lang)) {
             return lang.toLowerCase(Locale.ROOT);
         }
         return SYSTEM;
@@ -73,7 +81,7 @@ public class UILocale {
      * LabelUtil.addNamespace} call, since resource bundles are loaded using {@link
      * Locale#getDefault()} at that moment.
      *
-     * @param mode Language mode ({@link #SYSTEM}, {@link #EN}, {@link #ZH} or {@link #JA})
+     * @param mode Language mode ({@link #SYSTEM}, {@link #EN}, {@link #ZH}, {@link #JA} or {@link #FR})
      */
     public static void install(String mode) {
         Locale.setDefault(SYSTEM.equals(mode) ? SYSTEM_LOCALE : Locale.forLanguageTag(mode));
@@ -83,7 +91,7 @@ public class UILocale {
      * Persists the given language mode. Takes effect on next application start; this does not
      * hot-reload already-loaded resource bundles or already-built UI components.
      *
-     * @param mode Language mode ({@link #SYSTEM}, {@link #EN}, {@link #ZH} or {@link #JA})
+     * @param mode Language mode ({@link #SYSTEM}, {@link #EN}, {@link #ZH}, {@link #JA} or {@link #FR})
      */
     public static void switchTo(String mode) {
         try {
