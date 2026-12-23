@@ -11,6 +11,16 @@ compatible with upstream OpenStego (enforced by regression tests).
 
 ## [Unreleased]
 
+## [1.4.3] — 2026-12-23
+
+A small fix to the French text. No change to the app or the on-disk format.
+
+### Fixed
+- **French command-line help:** fixed a doubled "sur" and a straight apostrophe in "l'entrée standard", which the help text rendered incorrectly. Thanks to Sylvie Pierrard of [Gratilog.net](https://www.gratilog.net) for finding them.
+
+### Changed
+- Android `versionCode` is now 8.
+
 ## [1.4.2] — 2026-12-23
 
 A packaging fix for the Linux RPM. The app itself is unchanged, and the on-disk format is unchanged.
