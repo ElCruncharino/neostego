@@ -11,6 +11,33 @@ compatible with upstream OpenStego (enforced by regression tests).
 
 ## [Unreleased]
 
+## [1.4.1] — 2026-12-23
+
+A French interface, plus fixes. Thanks to Sylvie Pierrard of
+[Gratilog.net](https://www.gratilog.net) for the French translation and for
+reporting the problems below. The on-disk format is unchanged.
+
+### Added
+- French translation for the desktop (Swing and Compose), Android and the core
+  messages. Pick Français in Settings. Android lists it with English, Chinese
+  and Japanese.
+
+### Fixed
+- **BMP output failed for watermarks:** saving a DWT-SVD watermark as BMP failed
+  with "Image can not be encoded with compression type BI_RGB and 32 bits per
+  pixel". Transparent images now save without the alpha channel.
+- **English input messages in the Compose app:** validation messages and file
+  picker filter labels ignored the language. They now come from the shared core
+  messages and are translated.
+- **Help text gave the wrong default cipher:** it said AES-128. The default is
+  AES-256, as the setting shows.
+- **Labels stayed in the old language:** after a language change, core labels
+  such as the watermark algorithm descriptions kept the old language until a
+  restart. On desktop they now update right away.
+
+### Changed
+- Android `versionCode` is 6.
+
 ## [1.4.0] — 2026-12-10
 
 Stronger encryption defaults for hidden data. Newer encrypted files use a
