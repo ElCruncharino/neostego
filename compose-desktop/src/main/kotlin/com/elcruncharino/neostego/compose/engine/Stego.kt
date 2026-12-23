@@ -7,6 +7,8 @@ package com.elcruncharino.neostego.compose.engine
 
 import com.openstego.desktop.OpenStego
 import com.openstego.desktop.OpenStegoConfig
+import com.openstego.desktop.OpenStegoErrors
+import com.openstego.desktop.OpenStegoException
 import com.openstego.desktop.plugin.adaptive.AdaptiveConfig
 import com.openstego.desktop.plugin.jpeguniward.JpegUniwardConfig
 import com.openstego.desktop.plugin.lsb.LSBConfig
@@ -14,6 +16,7 @@ import com.openstego.desktop.plugin.lsb.MultiCoverPayloadSplitter
 import com.openstego.desktop.plugin.template.image.DHImagePluginTemplate
 import com.openstego.desktop.util.AutoExtractor
 import com.openstego.desktop.util.CommonUtil
+import com.openstego.desktop.util.InputCheck
 import com.openstego.desktop.util.LabelUtil
 import com.openstego.desktop.util.PluginManager
 import java.io.File
@@ -236,7 +239,7 @@ private fun prepareEmbedConfig(config: OpenStegoConfig, algorithm: String, encry
     val encrypt = encryptionAlgorithm != null
     config.setUseEncryption(encrypt)
     if (encrypt) {
-        require(password.isNotEmpty()) { "$encryptionAlgorithm encryption needs a password." }
+        InputCheck.require(password.isNotEmpty(), OpenStegoErrors.INPUT_ENCRYPTION_NEEDS_PASSWORD, encryptionAlgorithm)
         config.setEncryptionAlgorithm(encryptionAlgorithm)
     }
     applyAdvancedOptions(algorithm, config, options)
@@ -273,15 +276,15 @@ private fun applyAdvancedOptions(algorithm: String, config: Any, options: Advanc
 
 /** Runs the embed against :core and writes the stego file. Returns the output path on success. */
 fun embed(req: EmbedRequest, onProgress: (Double) -> Unit = {}): String {
-    require(req.messageFile.isNotBlank()) { "Choose a message file to hide." }
+    InputCheck.require(req.messageFile.isNotBlank(), OpenStegoErrors.INPUT_CHOOSE_MESSAGE_FILE)
     // A random-image cover needs no input file — the image plugin generates noise to hide in.
-    require(req.useRandomImage || req.coverFile.isNotBlank()) { "Choose a cover file." }
-    require(req.outputFile.isNotBlank()) { "Choose where to save the stego file." }
+    InputCheck.require(req.useRandomImage || req.coverFile.isNotBlank(), OpenStegoErrors.INPUT_CHOOSE_COVER_FILE)
+    InputCheck.require(req.outputFile.isNotBlank(), OpenStegoErrors.INPUT_CHOOSE_STEGO_OUTPUT)
 
     val plugin = PluginManager.getPluginByName(req.algorithm)
-        ?: error("Unknown algorithm: ${req.algorithm}")
+        ?: throw OpenStegoException(null, OpenStego.NAMESPACE, OpenStegoErrors.INPUT_UNKNOWN_ALGORITHM, req.algorithm)
     if (req.useRandomImage) {
-        require(plugin is DHImagePluginTemplate<*>) { "${req.algorithm} can't generate a random cover; pick a cover file." }
+        InputCheck.require(plugin is DHImagePluginTemplate<*>, OpenStegoErrors.INPUT_RANDOM_COVER_UNSUPPORTED, req.algorithm)
     }
     plugin.resetConfig()
     val config = plugin.config
@@ -309,9 +312,9 @@ fun embedBatch(
     options: AdvancedOptions = AdvancedOptions(),
     onProgress: (Double) -> Unit = {},
 ): List<String> {
-    require(messageFile.isNotBlank()) { "Choose a message file to hide." }
-    require(coverFiles.isNotEmpty()) { "Choose at least one cover file." }
-    require(outputDir.isNotBlank()) { "Choose an output folder." }
+    InputCheck.require(messageFile.isNotBlank(), OpenStegoErrors.INPUT_CHOOSE_MESSAGE_FILE)
+    InputCheck.require(coverFiles.isNotEmpty(), OpenStegoErrors.INPUT_CHOOSE_AT_LEAST_ONE_COVER)
+    InputCheck.require(outputDir.isNotBlank(), OpenStegoErrors.INPUT_CHOOSE_OUTPUT_FOLDER)
     val used = HashSet<String>()
     return coverFiles.mapIndexed { i, cover ->
         val ext = stegoExtensionFor(algorithm, cover)
@@ -341,11 +344,11 @@ fun embedSplitCovers(
     password: String,
     options: AdvancedOptions = AdvancedOptions(),
 ): List<String> {
-    require(messageFile.isNotBlank()) { "Choose a message file to hide." }
-    require(coverFiles.size >= 2) { "Splitting needs at least 2 cover files." }
-    require(outputDir.isNotBlank()) { "Choose an output folder." }
+    InputCheck.require(messageFile.isNotBlank(), OpenStegoErrors.INPUT_CHOOSE_MESSAGE_FILE)
+    InputCheck.require(coverFiles.size >= 2, OpenStegoErrors.INPUT_SPLIT_NEEDS_TWO_COVERS)
+    InputCheck.require(outputDir.isNotBlank(), OpenStegoErrors.INPUT_CHOOSE_OUTPUT_FOLDER)
     val plugin = PluginManager.getPluginByName(algorithm) as? DHImagePluginTemplate<*>
-        ?: error("Splitting across covers is only available for image algorithms.")
+        ?: throw OpenStegoException(null, OpenStego.NAMESPACE, OpenStegoErrors.INPUT_SPLIT_IMAGE_ONLY)
     plugin.resetConfig()
     val config = plugin.config
     prepareEmbedConfig(config, algorithm, encryptionAlgorithm, password, options)
@@ -370,8 +373,8 @@ fun embedSplitCovers(
  * written message path.
  */
 fun extractSplitFiles(stegoFiles: List<String>, password: String, outputDir: String): String {
-    require(stegoFiles.size >= 2) { "Reassembling a split needs all its parts (2 or more files)." }
-    require(outputDir.isNotBlank()) { "Choose an output folder." }
+    InputCheck.require(stegoFiles.size >= 2, OpenStegoErrors.INPUT_REASSEMBLE_NEEDS_PARTS)
+    InputCheck.require(outputDir.isNotBlank(), OpenStegoErrors.INPUT_CHOOSE_OUTPUT_FOLDER)
     val images = stegoFiles.map { CommonUtil.fileToBytes(File(it)) }
     val names = stegoFiles.map { File(it).name }
     var last: Throwable? = null
@@ -390,7 +393,7 @@ fun extractSplitFiles(stegoFiles: List<String>, password: String, outputDir: Str
             last = e
         }
     }
-    throw last ?: IllegalStateException("Could not reassemble the split (wrong/missing parts or password).")
+    throw last ?: OpenStegoException(null, OpenStego.NAMESPACE, OpenStegoErrors.INPUT_REASSEMBLE_FAILED)
 }
 
 /**
@@ -457,8 +460,8 @@ fun pickDirectory(): String? {
  * from the embedded header; the user only supplies the password. Returns the written path.
  */
 fun extract(stegoFile: String, password: String, outputDir: String): String {
-    require(stegoFile.isNotBlank()) { "Choose a stego file." }
-    require(outputDir.isNotBlank()) { "Choose an output folder." }
+    InputCheck.require(stegoFile.isNotBlank(), OpenStegoErrors.INPUT_CHOOSE_STEGO_FILE)
+    InputCheck.require(outputDir.isNotBlank(), OpenStegoErrors.INPUT_CHOOSE_OUTPUT_FOLDER)
     val file = File(stegoFile)
     val data = CommonUtil.fileToBytes(file)
     val name = file.name

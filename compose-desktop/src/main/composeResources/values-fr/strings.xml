@@ -145,4 +145,11 @@
     <string name="verdict_watermark_absent">Filigrane absent</string>
     <string name="verdict_failed_title">Échec</string>
     <string name="verdict_verification_failed">Échec de la vérification</string>
+    <string name="filter_files">Fichiers</string>
+    <string name="filter_cover_files">Fichiers supports</string>
+    <string name="filter_stego_files">Fichiers contenant les données cachées</string>
+    <string name="filter_stego_parts">Parties à reconstituer</string>
+    <string name="filter_signature">Signature</string>
+    <string name="filter_watermarked">Fichiers marqués</string>
+    <string name="filter_image_files">Fichiers image</string>
 </resources>

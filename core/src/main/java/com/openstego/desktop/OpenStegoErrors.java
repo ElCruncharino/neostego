@@ -157,6 +157,63 @@ public class OpenStegoErrors {
      */
     public static final int MISSING_REQUIRED_OPTION = 30;
 
+    /** Input problem the user can fix (validation message in the bundles). */
+    public static final int INPUT_ENCRYPTION_NEEDS_PASSWORD = 31;
+
+    /** Input problem the user can fix (validation message in the bundles). */
+    public static final int INPUT_CHOOSE_MESSAGE_FILE = 32;
+
+    /** Input problem the user can fix (validation message in the bundles). */
+    public static final int INPUT_CHOOSE_COVER_FILE = 33;
+
+    /** Input problem the user can fix (validation message in the bundles). */
+    public static final int INPUT_CHOOSE_AT_LEAST_ONE_COVER = 34;
+
+    /** Input problem the user can fix (validation message in the bundles). */
+    public static final int INPUT_CHOOSE_STEGO_OUTPUT = 35;
+
+    /** Input problem the user can fix (validation message in the bundles). */
+    public static final int INPUT_CHOOSE_STEGO_FILE = 36;
+
+    /** Input problem the user can fix (validation message in the bundles). */
+    public static final int INPUT_CHOOSE_OUTPUT_FOLDER = 37;
+
+    /** Input problem the user can fix (validation message in the bundles). */
+    public static final int INPUT_UNKNOWN_ALGORITHM = 38;
+
+    /** Input problem the user can fix (validation message in the bundles). */
+    public static final int INPUT_RANDOM_COVER_UNSUPPORTED = 39;
+
+    /** Input problem the user can fix (validation message in the bundles). */
+    public static final int INPUT_SPLIT_NEEDS_TWO_COVERS = 40;
+
+    /** Input problem the user can fix (validation message in the bundles). */
+    public static final int INPUT_SPLIT_IMAGE_ONLY = 41;
+
+    /** Input problem the user can fix (validation message in the bundles). */
+    public static final int INPUT_REASSEMBLE_NEEDS_PARTS = 42;
+
+    /** Input problem the user can fix (validation message in the bundles). */
+    public static final int INPUT_REASSEMBLE_FAILED = 43;
+
+    /** Input problem the user can fix (validation message in the bundles). */
+    public static final int INPUT_ENTER_KEY = 44;
+
+    /** Input problem the user can fix (validation message in the bundles). */
+    public static final int INPUT_CHOOSE_SIGNATURE_OUTPUT = 45;
+
+    /** Input problem the user can fix (validation message in the bundles). */
+    public static final int INPUT_CHOOSE_SIGNATURE_FILE = 46;
+
+    /** Input problem the user can fix (validation message in the bundles). */
+    public static final int INPUT_CHOOSE_WATERMARKED_OUTPUT = 47;
+
+    /** Input problem the user can fix (validation message in the bundles). */
+    public static final int INPUT_CHOOSE_WATERMARKED_FILE = 48;
+
+    /** Input problem the user can fix (validation message in the bundles). */
+    public static final int INPUT_CHOOSE_ORIGINAL_SIGNATURE = 49;
+
     /**
      * Initialize the error code - message key map
      */
@@ -192,7 +249,26 @@ public class OpenStegoErrors {
                     SPLIT_NOT_SUPPORTED,
                     PASSWORD_REQUIRED,
                     COVER_FILE_NOT_FOUND,
-                    MISSING_REQUIRED_OPTION
+                    MISSING_REQUIRED_OPTION,
+                    INPUT_ENCRYPTION_NEEDS_PASSWORD,
+                    INPUT_CHOOSE_MESSAGE_FILE,
+                    INPUT_CHOOSE_COVER_FILE,
+                    INPUT_CHOOSE_AT_LEAST_ONE_COVER,
+                    INPUT_CHOOSE_STEGO_OUTPUT,
+                    INPUT_CHOOSE_STEGO_FILE,
+                    INPUT_CHOOSE_OUTPUT_FOLDER,
+                    INPUT_UNKNOWN_ALGORITHM,
+                    INPUT_RANDOM_COVER_UNSUPPORTED,
+                    INPUT_SPLIT_NEEDS_TWO_COVERS,
+                    INPUT_SPLIT_IMAGE_ONLY,
+                    INPUT_REASSEMBLE_NEEDS_PARTS,
+                    INPUT_REASSEMBLE_FAILED,
+                    INPUT_ENTER_KEY,
+                    INPUT_CHOOSE_SIGNATURE_OUTPUT,
+                    INPUT_CHOOSE_SIGNATURE_FILE,
+                    INPUT_CHOOSE_WATERMARKED_OUTPUT,
+                    INPUT_CHOOSE_WATERMARKED_FILE,
+                    INPUT_CHOOSE_ORIGINAL_SIGNATURE
                 },
                 new String[] {
                     "err.config.password.invalid",
@@ -223,7 +299,26 @@ public class OpenStegoErrors {
                     "err.split.notSupported",
                     "err.passwordRequired",
                     "cmd.msg.coverFileNotFound",
-                    "err.cmd.missingRequiredOption"
+                    "err.cmd.missingRequiredOption",
+                    "err.input.encryptionNeedsPassword",
+                    "err.input.chooseMessageFile",
+                    "err.input.chooseCoverFile",
+                    "err.input.chooseAtLeastOneCover",
+                    "err.input.chooseStegoOutput",
+                    "err.input.chooseStegoFile",
+                    "err.input.chooseOutputFolder",
+                    "err.input.unknownAlgorithm",
+                    "err.input.randomCoverUnsupported",
+                    "err.input.splitNeedsTwoCovers",
+                    "err.input.splitImageOnly",
+                    "err.input.reassembleNeedsParts",
+                    "err.input.reassembleFailed",
+                    "err.input.enterKey",
+                    "err.input.chooseSignatureOutput",
+                    "err.input.chooseSignatureFile",
+                    "err.input.chooseWatermarkedOutput",
+                    "err.input.chooseWatermarkedFile",
+                    "err.input.chooseOriginalSignature"
                 });
     }
 }

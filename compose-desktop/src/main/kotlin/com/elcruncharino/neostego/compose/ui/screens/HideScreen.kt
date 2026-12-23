@@ -41,6 +41,7 @@ import com.elcruncharino.neostego.compose.ui.ResultCard
 import com.elcruncharino.neostego.compose.ui.SectionLabel
 import com.elcruncharino.neostego.compose.ui.SecurePasswordField
 import com.elcruncharino.neostego.compose.ui.SegmentedButtonGroup
+import com.elcruncharino.neostego.compose.ui.rememberFilterLabels
 import openstego.compose_desktop.generated.resources.Res
 import openstego.compose_desktop.generated.resources.action_generate_cover_and_hide
 import openstego.compose_desktop.generated.resources.action_hide_data
@@ -100,6 +101,7 @@ private val MODES = Mode.entries
 
 @Composable
 fun HideScreen(algorithms: List<AlgoInfo>) {
+    val filters = rememberFilterLabels()
     var messageFile by remember { mutableStateOf<String?>(null) }
     var coverFile by remember { mutableStateOf<String?>(null) }
     var coverFiles by remember { mutableStateOf<List<String>>(emptyList()) }
@@ -154,7 +156,7 @@ fun HideScreen(algorithms: List<AlgoInfo>) {
             stringResource(Res.string.hide_message_file_hint),
             onFileDropped = { messageFile = it },
         ) {
-            pickFile(save = false)?.let { messageFile = it }
+            pickFile(save = false, filterLabel = filters.files)?.let { messageFile = it }
         }
 
         SectionLabel(stringResource(Res.string.section_cover_mode))
@@ -185,7 +187,7 @@ fun HideScreen(algorithms: List<AlgoInfo>) {
                     },
                     onFileDropped = { coverFile = it },
                 ) {
-                    pickFile(save = false, extensions = coverExts, filterLabel = "Cover files")?.let { coverFile = it }
+                    pickFile(save = false, extensions = coverExts, filterLabel = filters.coverFiles)?.let { coverFile = it }
                 }
                 if (capacity != null) CapacityCard(capacity, messageSize)
                 FilePickCard(
@@ -197,7 +199,7 @@ fun HideScreen(algorithms: List<AlgoInfo>) {
                         stringResource(Res.string.saved_as_hint, stegoExts.joinToString(", "))
                     },
                 ) {
-                    pickFile(save = true, extensions = stegoExts, filterLabel = "Stego files")?.let { outputFile = it }
+                    pickFile(save = true, extensions = stegoExts, filterLabel = filters.stegoFiles)?.let { outputFile = it }
                 }
             }
             Mode.RANDOM -> {
@@ -210,7 +212,7 @@ fun HideScreen(algorithms: List<AlgoInfo>) {
                         stringResource(Res.string.saved_as_hint, stegoExts.joinToString(", "))
                     },
                 ) {
-                    pickFile(save = true, extensions = stegoExts, filterLabel = "Stego files")?.let { outputFile = it }
+                    pickFile(save = true, extensions = stegoExts, filterLabel = filters.stegoFiles)?.let { outputFile = it }
                 }
             }
             Mode.BATCH, Mode.SPLIT -> {
@@ -219,7 +221,7 @@ fun HideScreen(algorithms: List<AlgoInfo>) {
                     emptyHint = stringResource(Res.string.multi_cover_choose_hint),
                     chooseLabel = stringResource(Res.string.multi_cover_choose),
                     changeLabel = stringResource(Res.string.multi_cover_change),
-                    filterLabel = "Cover files",
+                    filterLabel = filters.coverFiles,
                     files = coverFiles,
                     onChange = { coverFiles = it },
                     extensions = coverExts,

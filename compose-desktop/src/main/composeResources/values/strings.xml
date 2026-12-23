@@ -153,4 +153,11 @@
     <string name="verdict_watermark_absent">Watermark absent</string>
     <string name="verdict_failed_title">Failed</string>
     <string name="verdict_verification_failed">Verification failed</string>
+    <string name="filter_files">Files</string>
+    <string name="filter_cover_files">Cover files</string>
+    <string name="filter_stego_files">Stego files</string>
+    <string name="filter_stego_parts">Stego parts</string>
+    <string name="filter_signature">Signature</string>
+    <string name="filter_watermarked">Watermarked</string>
+    <string name="filter_image_files">Image files</string>
 </resources>

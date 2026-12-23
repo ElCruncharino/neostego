@@ -29,6 +29,7 @@ import com.elcruncharino.neostego.compose.ui.ResultCard
 import com.elcruncharino.neostego.compose.ui.SectionLabel
 import com.elcruncharino.neostego.compose.ui.SecurePasswordField
 import com.elcruncharino.neostego.compose.ui.SegmentedButtonGroup
+import com.elcruncharino.neostego.compose.ui.rememberFilterLabels
 import openstego.compose_desktop.generated.resources.Res
 import openstego.compose_desktop.generated.resources.action_extract_data
 import openstego.compose_desktop.generated.resources.action_reassemble_and_extract
@@ -52,6 +53,7 @@ import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun ExtractScreen() {
+    val filters = rememberFilterLabels()
     var stegoFile by remember { mutableStateOf<String?>(null) }
     var stegoParts by remember { mutableStateOf<List<String>>(emptyList()) }
     var outputDir by remember { mutableStateOf<String?>(null) }
@@ -91,7 +93,7 @@ fun ExtractScreen() {
                 emptyHint = stringResource(Res.string.split_parts_choose_hint),
                 chooseLabel = stringResource(Res.string.split_parts_choose),
                 changeLabel = stringResource(Res.string.split_parts_change),
-                filterLabel = "Stego parts",
+                filterLabel = filters.stegoParts,
                 files = stegoParts,
                 onChange = { stegoParts = it },
             )
@@ -102,7 +104,7 @@ fun ExtractScreen() {
                 stringResource(Res.string.extract_stego_file_hint),
                 onFileDropped = { stegoFile = it },
             ) {
-                pickFile(save = false)?.let { stegoFile = it }
+                pickFile(save = false, filterLabel = filters.files)?.let { stegoFile = it }
             }
         }
         FilePickCard(stringResource(Res.string.hide_output_folder_label), outputDir, stringResource(Res.string.extract_output_folder_hint)) {

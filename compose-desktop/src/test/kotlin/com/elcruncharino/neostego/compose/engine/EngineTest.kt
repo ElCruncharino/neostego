@@ -1,5 +1,7 @@
 package com.elcruncharino.neostego.compose.engine
 
+import com.openstego.desktop.OpenStego
+import com.openstego.desktop.OpenStegoException
 import com.openstego.desktop.util.PluginManager
 import org.junit.jupiter.api.Assertions.assertArrayEquals
 import org.junit.jupiter.api.Assertions.assertEquals
@@ -42,7 +44,8 @@ class EngineTest {
         val cover = tmp.resolve("c.png").toFile().also { makeCover(it) }
         val msg = tmp.resolve("m.txt").toFile().apply { writeText("x") }
         val out = tmp.resolve("o.png").toString()
-        val ex = assertThrows<IllegalArgumentException> {
+        OpenStego.init()
+        val ex = assertThrows<OpenStegoException> {
             embed(EmbedRequest("RandomLSB", msg.path, cover.path, out, "AES128", ""))
         }
         assertTrue(ex.message!!.contains("password"))

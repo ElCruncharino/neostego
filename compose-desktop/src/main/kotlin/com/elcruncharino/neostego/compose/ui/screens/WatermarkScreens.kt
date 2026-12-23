@@ -46,6 +46,7 @@ import com.elcruncharino.neostego.compose.ui.FilePickCard
 import com.elcruncharino.neostego.compose.ui.PrimaryActionButton
 import com.elcruncharino.neostego.compose.ui.ResultCard
 import com.elcruncharino.neostego.compose.ui.SecurePasswordField
+import com.elcruncharino.neostego.compose.ui.rememberFilterLabels
 import openstego.compose_desktop.generated.resources.Res
 import openstego.compose_desktop.generated.resources.action_embed_watermark
 import openstego.compose_desktop.generated.resources.action_generate_signature
@@ -81,6 +82,7 @@ private val SIG = listOf("sig")
 
 @Composable
 fun GenerateSignatureScreen(algorithms: List<AlgoInfo>) {
+    val filters = rememberFilterLabels()
     var algorithm by remember { mutableStateOf(algorithms.firstOrNull()) }
     var key by remember { mutableStateOf("") }
     var showKey by remember { mutableStateOf(false) }
@@ -106,7 +108,7 @@ fun GenerateSignatureScreen(algorithms: List<AlgoInfo>) {
         )
 
         FilePickCard(stringResource(Res.string.signature_file_label), sigFile, stringResource(Res.string.signature_file_save_hint)) {
-            pickFile(save = true, extensions = SIG, filterLabel = "Signature")?.let { sigFile = it }
+            pickFile(save = true, extensions = SIG, filterLabel = filters.signature)?.let { sigFile = it }
         }
 
         PrimaryActionButton(stringResource(Res.string.action_generate_signature), busy = busy, onClick = {
@@ -123,6 +125,7 @@ fun GenerateSignatureScreen(algorithms: List<AlgoInfo>) {
 
 @Composable
 fun EmbedWatermarkScreen(algorithms: List<AlgoInfo>) {
+    val filters = rememberFilterLabels()
     var algorithm by remember { mutableStateOf(algorithms.firstOrNull()) }
     var sigFile by remember { mutableStateOf<String?>(null) }
     var coverFile by remember { mutableStateOf<String?>(null) }
@@ -139,21 +142,21 @@ fun EmbedWatermarkScreen(algorithms: List<AlgoInfo>) {
         val coverExts = algorithm?.coverExtensions.orEmpty()
         val stegoExts = algorithm?.stegoExtensions.orEmpty()
         FilePickCard(stringResource(Res.string.signature_file_label), sigFile, stringResource(Res.string.signature_file_embed_hint)) {
-            pickFile(save = false, extensions = SIG, filterLabel = "Signature")?.let { sigFile = it }
+            pickFile(save = false, extensions = SIG, filterLabel = filters.signature)?.let { sigFile = it }
         }
         FilePickCard(
             stringResource(Res.string.cover_file_label),
             coverFile,
             if (coverExts.isEmpty()) stringResource(Res.string.cover_file_watermark_hint_generic) else stringResource(Res.string.allowed_extensions_hint, coverExts.joinToString(", ")),
         ) {
-            pickFile(save = false, extensions = coverExts, filterLabel = "Cover files")?.let { coverFile = it }
+            pickFile(save = false, extensions = coverExts, filterLabel = filters.coverFiles)?.let { coverFile = it }
         }
         FilePickCard(
             stringResource(Res.string.output_file_label),
             outputFile,
             if (stegoExts.isEmpty()) stringResource(Res.string.output_watermarked_hint_generic) else stringResource(Res.string.saved_as_hint, stegoExts.joinToString(", ")),
         ) {
-            pickFile(save = true, extensions = stegoExts, filterLabel = "Watermarked")?.let { outputFile = it }
+            pickFile(save = true, extensions = stegoExts, filterLabel = filters.watermarked)?.let { outputFile = it }
         }
 
         PrimaryActionButton(stringResource(Res.string.action_embed_watermark), busy = busy, onClick = {
@@ -172,6 +175,7 @@ fun EmbedWatermarkScreen(algorithms: List<AlgoInfo>) {
 
 @Composable
 fun VerifyWatermarkScreen(algorithms: List<AlgoInfo>) {
+    val filters = rememberFilterLabels()
     var algorithm by remember { mutableStateOf(algorithms.firstOrNull()) }
     var watermarkedFile by remember { mutableStateOf<String?>(null) }
     var sigFile by remember { mutableStateOf<String?>(null) }
@@ -188,10 +192,10 @@ fun VerifyWatermarkScreen(algorithms: List<AlgoInfo>) {
             watermarkedFile,
             if (exts.isEmpty()) stringResource(Res.string.watermarked_file_check_hint_generic) else stringResource(Res.string.allowed_extensions_hint, exts.joinToString(", ")),
         ) {
-            pickFile(save = false, extensions = exts, filterLabel = "Image files")?.let { watermarkedFile = it }
+            pickFile(save = false, extensions = exts, filterLabel = filters.imageFiles)?.let { watermarkedFile = it }
         }
         FilePickCard(stringResource(Res.string.signature_file_label), sigFile, stringResource(Res.string.signature_file_original_hint)) {
-            pickFile(save = false, extensions = SIG, filterLabel = "Signature")?.let { sigFile = it }
+            pickFile(save = false, extensions = SIG, filterLabel = filters.signature)?.let { sigFile = it }
         }
 
         PrimaryActionButton(stringResource(Res.string.action_verify_watermark), busy = busy, onClick = {
