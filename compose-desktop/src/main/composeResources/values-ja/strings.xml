@@ -156,8 +156,8 @@
     <string name="filter_files">ファイル</string>
     <string name="filter_cover_files">カバーファイル</string>
     <string name="filter_stego_files">ステゴファイル</string>
-    <string name="filter_stego_parts">分割されたステゴファイル</string>
+    <string name="filter_stego_parts">分割されたパート</string>
     <string name="filter_signature">署名</string>
-    <string name="filter_watermarked">電子透かし入りファイル</string>
+    <string name="filter_watermarked">電子透かし付きファイル</string>
     <string name="filter_image_files">画像ファイル</string>
 </resources>
