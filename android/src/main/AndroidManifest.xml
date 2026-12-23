@@ -5,6 +5,10 @@
     <!--
       Nothing leaves the device. Removed explicitly so no library can bring
       network access back in through manifest merging.
+
+      The manifest merger warns "no other declaration present" while no
+      dependency requests INTERNET. That warning is expected. Keep this guard
+      anyway, and do not delete it just to silence the warning.
     -->
     <uses-permission
         android:name="android.permission.INTERNET"
