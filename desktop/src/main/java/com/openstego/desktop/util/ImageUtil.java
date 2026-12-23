@@ -644,7 +644,10 @@ public class ImageUtil {
         if ("jpeg".equals(imageType) || "jpg".equals(imageType)) {
             writeJpegImage(image, os);
         } else {
-            BufferedImage out = tagWithProfile(image.getImage(), image.getIccProfile());
+            // BMP from ImageIO cannot carry an alpha channel (32-bit BI_RGB fails to encode), so flatten it
+            // the same way as JPEG. Only the watermarking path writes BMP; data hiding is PNG-only.
+            BufferedImage source = "bmp".equals(imageType) ? flattenAlpha(image.getImage()) : image.getImage();
+            BufferedImage out = tagWithProfile(source, image.getIccProfile());
             ImageWriter writer = ImageIO.getImageWritersByFormatName(imageType).next();
             try (ImageOutputStream imgOS = ImageIO.createImageOutputStream(os)) {
                 writer.setOutput(imgOS);
