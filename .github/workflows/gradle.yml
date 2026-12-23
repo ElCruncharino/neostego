@@ -45,7 +45,8 @@ jobs:
       with:
         java-version: '21'
         distribution: 'temurin'
-        cache: gradle
+    - name: Set up Gradle
+      uses: gradle/actions/setup-gradle@v6
     - name: Grant execute permission for gradlew
       run: chmod +x gradlew
     - name: Build with Gradle
@@ -61,7 +62,8 @@ jobs:
       with:
         java-version: '21'
         distribution: 'temurin'
-        cache: gradle
+    - name: Set up Gradle
+      uses: gradle/actions/setup-gradle@v6
     - name: Lint the launcher script (shellcheck is preinstalled on ubuntu runners)
       run: shellcheck desktop/src/main/dist/neostego.sh
     - name: Build the CLI distribution
