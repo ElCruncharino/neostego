@@ -71,7 +71,9 @@ ln -sf APPLICATION_DIRECTORY/bin/NeoStego %{buildroot}/usr/bin/neostego
   install -m 644 "APPLICATION_LICENSE_FILE" "%{buildroot}%{license_install_file}"
 %endif
 (cd %{buildroot} && find . -path ./lib/systemd -prune -o -type d -print) | sed -e 's/^\.//' -e '/^$/d' | sort > %{app_filelist}
-{ rpm -ql filesystem || echo %{default_filesystem}; } | sort > %{filesystem_filelist}
+# Shared system directories are never owned by this package, even when the filesystem package
+# doesn't list them (e.g. /usr/bin, /usr/share on some distros). Claiming them makes rpm refuse the install.
+{ rpm -ql filesystem || echo %{default_filesystem}; printf '%%s\n' /usr/bin /usr/share /usr/share/icons /usr/share/icons/hicolor /usr/share/icons/hicolor/scalable /usr/share/icons/hicolor/scalable/apps /usr/share/licenses; } | sort > %{filesystem_filelist}
 comm -23 %{app_filelist} %{filesystem_filelist} > %{package_filelist}
 sed -i -e 's/.*/%dir "&"/' %{package_filelist}
 (cd %{buildroot} && find . -not -type d) | sed -e 's/^\.//' -e 's/.*/"&"/' >> %{package_filelist}

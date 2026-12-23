@@ -43,6 +43,10 @@ tasks.register('jpackageInput', Copy) {
     // register it in the FreeDesktop icon theme at install time. See the jpackageRpm/jpackageDeb
     // resource-dir overrides under artifacts/jpackage/linux/.
     from('artifacts/neostego.svg')
+    // Gradle's cache stores dependency jars owner-only (0600) and Copy keeps that mode, so the
+    // installed app's jars were unreadable by other users. Give the app image normal permissions.
+    filePermissions { unix('rw-r--r--') }
+    dirPermissions { unix('rwxr-xr-x') }
 }
 
 // jpackage metadata captured at configuration time. The argumentProviders closures below run at

@@ -11,6 +11,17 @@ compatible with upstream OpenStego (enforced by regression tests).
 
 ## [Unreleased]
 
+## [1.4.2] — 2026-12-23
+
+A packaging fix for the Linux RPM. The app itself is unchanged, and the on-disk format is unchanged.
+
+### Fixed
+- **Linux RPM installed files only root could read:** the app's jars were installed with mode 0600, so the app failed to start for other users. The jars now install with normal read permissions.
+- **Linux RPM claimed shared system directories:** the package listed /usr/bin and /usr/share as its own, so rpm refused to install on systems where the filesystem package owns them.
+
+### Changed
+- Android `versionCode` is now 7.
+
 ## [1.4.1] — 2026-12-23
 
 A French interface, plus fixes. Thanks to Sylvie Pierrard of
